@@ -1,118 +1,318 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <!-- Ensures proper scaling on mobile devices -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
+
+  <!-- Bootstrap 5 CSS — provides utility classes (d-flex, text-center, d-none, mx-auto, etc.)
+       and a responsive grid system. Loaded BEFORE custom styles so our CSS can override Bootstrap. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" integrity="sha384-CfCrinSRH2IR6a4e6fy2q6ioOX7O6Mtm1L9vRvFZ1trBncWmMePhzvafv7oIcWiW" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons — provides SVG icons for the sustainability section -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- Custom stylesheet — handles the dark Intel theme, card visuals, glow effects,
+       scroll-snap timeline, hover overlays, and all typography using Intel One fonts. -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <header>
-    <div>
-      <img src="img/intel-header-logo.svg" alt="Intel Logo" />
-      <h1><span style="color: #2bbbf9;">Sustainability</span> Through the Ages</h1>
-      <p>Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future for technology and our planet.</p>
+  <!-- ============================================================
+       HEADER
+       Full-width hero section with radial gradient background.
+       Uses Bootstrap's text-center, container, position-relative,
+       mx-auto, and spacing utilities for layout.
+       The ::before pseudo-element in CSS adds a subtle light-leak
+       glow effect on top of the gradient.
+       ============================================================ -->
+  <header class="text-center position-relative overflow-hidden">
+    <!-- Container constrains content to 1000px max and centers it -->
+    <div class="container position-relative" style="z-index: 1; max-width: 1000px;">
+
+      <!-- Intel logo — d-block mx-auto centers the image horizontally,
+           mb-5 adds bottom margin, mt-3 adds top margin -->
+      <img src="img/intel-header-logo.svg" alt="Intel Logo" class="d-block mx-auto mb-5 mt-3 header-logo" />
+
+      <!-- Main title — .text-accent applies Intel blue (#2bbbf9) to "Sustainability" -->
+      <h1><span class="text-accent">Sustainability</span> Through the Ages</h1>
+
+      <!-- Subtitle — .lead is a Bootstrap class for slightly larger paragraph text,
+           mx-auto centers the block, .header-subtitle applies custom max-width and color -->
+      <p class="lead mx-auto header-subtitle">Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future for technology and our planet.</p>
     </div>
   </header>
 
+  <!-- ============================================================
+       TIMELINE
+       Horizontally scrolling card strip on desktop (≥769px).
+       Vertically stacked cards on tablet/mobile (≤768px).
+
+       Bootstrap handles the flex direction switch:
+         - flex-md-row  → horizontal on ≥768px
+         - flex-column  → vertical on <768px
+
+       Custom CSS handles scroll-snap, overflow, gap, and sizing.
+       Each .timeline-card is a fixed-size flex item with:
+         - An h2 (year), h3 (event name), image frame, and
+           a hidden overlay paragraph that fades in on hover/focus.
+       ============================================================ -->
   <div class="timeline-wrapper">
     <div class="timeline-scroll-container">
-      <section id="timeline">
+      <section id="timeline" class="d-flex flex-md-row flex-column">
 
-        <div tabindex="0">
+        <!-- CARD: 1968 — Intel Founded
+             tabindex="0" makes the card keyboard-focusable so the
+             overlay description appears on Tab + focus, not just hover.
+             CSS order property controls visual stacking: h2(1), h3(2), image(3), overlay(4). -->
+        <div class="timeline-card" tabindex="0">
           <h2>1968</h2>
           <h3>Intel Founded</h3>
-          <!-- Image is wrapped so the frame can crop every photo evenly -->
+          <!-- .image-frame is a fixed-height container that crops the image evenly.
+               .card-image uses object-fit: cover to fill the frame without distortion. -->
           <div class="image-frame">
             <img class="card-image" src="img/old img1968.jpg" alt="Vintage illustration of Intel founders Robert Noyce and Gordon Moore" />
           </div>
-          <p>Robert Noyce and Gordon Moore rename the newly formed company NM Electronics to Intel Corporation, laying the foundation for decades of technological innovation.</p>
+          <!-- .card-overlay is absolutely positioned over the entire card.
+               Starts at opacity: 0 and fades in on hover/focus via CSS transition. -->
+          <p class="card-overlay">Robert Noyce and Gordon Moore rename the newly formed company NM Electronics to Intel Corporation, laying the foundation for decades of technological innovation.</p>
         </div>
 
-        <div tabindex="0">
+        <!-- CARD: 1971 — First Microprocessor -->
+        <div class="timeline-card" tabindex="0">
           <h2>1971</h2>
           <h3>First Microprocessor</h3>
-          <!-- Image is wrapped so the frame can crop every photo evenly -->
           <div class="image-frame">
             <img class="card-image" src="img/img1.jpg" alt="Close-up of a microprocessor on a circuit board" />
           </div>
-          <p>Intel debuts the 4004, the world's first commercial microprocessor, igniting the microprocessor revolution and propelling the future of computing devices.</p>
+          <p class="card-overlay">Intel debuts the 4004, the world's first commercial microprocessor, igniting the microprocessor revolution and propelling the future of computing devices.</p>
         </div>
 
-        <div tabindex="0">
+        <!-- CARD: 1978 — 8086 Processor -->
+        <div class="timeline-card" tabindex="0">
           <h2>1978</h2>
           <h3>8086 Processor</h3>
-          <!-- Image is wrapped so the frame can crop every photo evenly -->
           <div class="image-frame">
             <img class="card-image" src="img/Gemini_Generated_Image_ykt9fcykt9fcykt9.jpg" alt="Intel 8086 chip on a motherboard" />
           </div>
-          <p>Launch of the 8086 processor, establishing the x86 architecture that drives countless PCs and servers in the modern era.</p>
+          <p class="card-overlay">Launch of the 8086 processor, establishing the x86 architecture that drives countless PCs and servers in the modern era.</p>
         </div>
 
-        <div tabindex="0">
+        <!-- CARD: 1985 — 386 Processor -->
+        <div class="timeline-card" tabindex="0">
           <h2>1985</h2>
           <h3>386 Processor</h3>
-          <!-- Image is wrapped so the frame can crop every photo evenly -->
           <div class="image-frame">
             <img class="card-image" src="img/intel386.jpg" alt="Vintage Intel processor on a circuit board" />
           </div>
-          <p>Intel introduces the 386 processor with 32-bit architecture, ushering in a new era of performance and multitasking for personal computers.</p>
+          <p class="card-overlay">Intel introduces the 386 processor with 32-bit architecture, ushering in a new era of performance and multitasking for personal computers.</p>
         </div>
 
-        <div tabindex="0">
+        <!-- CARD: 2006 — Peak GHG Emissions
+             Note: image-frame comes before h3 in the HTML here — but the CSS order
+             property still controls the visual stacking so layout stays consistent. -->
+        <div class="timeline-card" tabindex="0">
           <h2>2006</h2>
           <div class="image-frame">
-            <img class="card-image" src="img/ghg.jpg" alt=" greenhouse gas emissions" />
+            <img class="card-image" src="img/ghg.jpg" alt="Greenhouse gas emissions" />
           </div>
           <h3>Peak GHG Emissions</h3>
-          <p>This year marks Intel's highest annual greenhouse gas emissions for operations. Over subsequent years, Intel invests heavily in chemical abatement, renewable energy, and energy-efficient manufacturing to reverse this trend.</p>
+          <p class="card-overlay">This year marks Intel's highest annual greenhouse gas emissions for operations. Over subsequent years, Intel invests heavily in chemical abatement, renewable energy, and energy-efficient manufacturing to reverse this trend.</p>
         </div>
 
-        <div tabindex="0">
+        <!-- CARD: 2020 — RISE Strategy -->
+        <div class="timeline-card" tabindex="0">
           <h2>2020</h2>
           <div class="image-frame">
             <img class="card-image" src="img/Gemini_Generated_Image_mqemokmqemokmqem.jpg" alt="Intel RISE strategy logo" />
           </div>
           <h3>RISE Strategy</h3>
-          <p>Intel launches its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy and 2030 goals, aiming to drive industry-wide progress on climate action, water stewardship, and waste reduction.</p>
+          <p class="card-overlay">Intel launches its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy and 2030 goals, aiming to drive industry-wide progress on climate action, water stewardship, and waste reduction.</p>
         </div>
 
-        <div tabindex="0">
+        <!-- CARD: 2022 — Net-Zero By 2040 -->
+        <div class="timeline-card" tabindex="0">
           <h2>2022</h2>
           <div class="image-frame">
             <img class="card-image" src="img/Gemini_Generated_Image_9isxn69isxn69isx copy.jpg" alt="Intel Net-Zero By 2040 commitment" />
           </div>
           <h3>Net-Zero By 2040</h3>
-          <p>Intel announces its commitment to achieve net-zero greenhouse gas emissions (Scope 1 and 2) across its global operations by 2040, building on years of environmental initiatives.</p>
+          <p class="card-overlay">Intel announces its commitment to achieve net-zero greenhouse gas emissions (Scope 1 and 2) across its global operations by 2040, building on years of environmental initiatives.</p>
         </div>
 
-        <div tabindex="0">
+        <!-- CARD: 2023 — Renewable Electricity -->
+        <div class="timeline-card" tabindex="0">
           <h2>2023</h2>
           <div class="image-frame">
-                <img class="card-image" src="img/Gemini_Generated_Image_k89nn3k89nn3k89n.jpg" alt="Intel renewable energy solar panels" />
-                </div>
+            <img class="card-image" src="img/Gemini_Generated_Image_k89nn3k89nn3k89n.jpg" alt="Intel renewable energy solar panels" />
+          </div>
           <h3>Renewable Electricity</h3>
-          <p>The company achieves 99% renewable electricity usage worldwide, helping to drastically lower carbon emissions and driving progress toward Intel's long-term sustainability goals.</p>
+          <p class="card-overlay">The company achieves 99% renewable electricity usage worldwide, helping to drastically lower carbon emissions and driving progress toward Intel's long-term sustainability goals.</p>
         </div>
 
-        <div tabindex="0">
+        <!-- CARD: 2024 — Sustainability Summit -->
+        <div class="timeline-card" tabindex="0">
           <h2>2024</h2>
           <div class="image-frame">
-                <img class="card-image" src="img/summit.jpg" alt="Intel renewable energy solar panels" />
-                </div>
+            <img class="card-image" src="img/summit.jpg" alt="Intel Sustainability Summit" />
+          </div>
           <h3>Sustainability Summit</h3>
-          <p>Intel hosts its first Sustainability Summit, uniting suppliers, government officials, and industry leaders to collaborate on next-generation sustainable semiconductor manufacturing.</p>
+          <p class="card-overlay">Intel hosts its first Sustainability Summit, uniting suppliers, government officials, and industry leaders to collaborate on next-generation sustainable semiconductor manufacturing.</p>
         </div>
 
       </section>
     </div>
   </div>
 
-  <p>
-    <span class="desktop-only">Scroll to view timeline | Hover over cards to learn more!</span>
-    <span class="mobile-only">Scroll to view timeline | Tap cards to learn more!</span>
+  <!-- ============================================================
+       HINT TEXT
+       Instruction text below the timeline.
+       Bootstrap responsive display utilities handle the toggle:
+         - d-none d-md-inline → hidden on mobile, shown on ≥768px
+         - d-inline d-md-none → shown on mobile, hidden on ≥768px
+       This swaps "Hover" (desktop) for "Tap" (mobile) wording.
+       ============================================================ -->
+  <p class="text-center py-3 pb-5 hint-text">
+    <span class="d-none d-md-inline">Scroll to view timeline | Hover over cards to learn more!</span>
+    <span class="d-inline d-md-none">Scroll to view timeline | Tap cards to learn more!</span>
   </p>
 
+  <!-- ============================================================
+       SUSTAINABILITY PRACTICES SECTION
+       Bootstrap grid displaying three key sustainability initiatives.
+       Uses a responsive 3-column layout on desktop (≥768px) that
+       stacks vertically on tablet/mobile (≤768px).
+       
+       Each section displays an icon, title, description, and
+       "Learn More" button without card borders, using clean
+       typography that complements the Intel dark theme.
+       ============================================================ -->
+  <section class="sustainability-section">
+    <div class="container">
+      <!-- Bootstrap Grid: 3 columns on desktop, 1 on mobile -->
+      <div class="row g-4">
+        
+        <!-- Column 1: Water and Waste -->
+        <div class="col-md-4">
+          <div class="practice-content">
+            <h3 class="practice-title">
+              <i class="bi bi-droplet practice-icon"></i>
+              Water and Waste
+            </h3>
+            <p class="practice-description">
+              Intel conserves billions of gallons of water annually and collaborates with local communities to restore watersheds. Intel also recycles materials to reduce waste and promote a circular economy.
+            </p>
+            <button class="btn btn-learn-more">Learn More</button>
+          </div>
+        </div>
+
+        <!-- Column 2: Commitment -->
+        <div class="col-md-4">
+          <div class="practice-content">
+            <h3 class="practice-title">
+              <i class="bi bi-globe practice-icon"></i>
+              Global Commitment
+            </h3>
+            <p class="practice-description">
+              In 2022, Intel pledged to achieve net-zero greenhouse gas emissions (Scopes 1 and 2) by 2040. This commitment builds on decades of environmental initiatives and partnerships across the semiconductor industry.
+            </p>
+            <button class="btn btn-learn-more">Learn More</button>
+          </div>
+        </div>
+
+        <!-- Column 3: RISE Strategy -->
+        <div class="col-md-4">
+          <div class="practice-content">
+            <h3 class="practice-title">
+              <i class="bi bi-bar-chart-line practice-icon"></i>
+              The RISE Strategy
+            </h3>
+            <p class="practice-description">
+              As part of its Responsible, Inclusive, Sustainable, and Enabling (RISE) Strategy, Intel has set ambitious goals for 2030, including driving industry-wide progress in climate action, water management, and waste reduction.
+            </p>
+            <button class="btn btn-learn-more">Learn More</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEWSLETTER SUBSCRIPTION SECTION
+       Subscribe to our sustainability newsletter with a simple form.
+       Uses Bootstrap grid for responsive layout and accessibility
+       features (labels, aria-labels) for screen reader support.
+       ============================================================ -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <!-- Section heading with envelope icon -->
+          <h2 class="newsletter-title">
+            <i class="bi bi-envelope newsletter-icon"></i>
+            Subscribe to Our Sustainability Newsletter
+          </h2>
+          
+          <!-- Newsletter subscription form -->
+          <form class="newsletter-form" aria-label="Subscribe to sustainability newsletter">
+            <!-- Email input group — uses Bootstrap input-group for inline layout -->
+            <div class="input-group newsletter-input-group">
+              <!-- Hidden label for accessibility: screen readers will read this -->
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              
+              <!-- Email input field with placeholder -->
+              <input
+                type="email"
+                class="form-control newsletter-input"
+                id="newsletter-email"
+                placeholder="Enter your email address"
+                aria-label="Enter your email address to subscribe"
+                required
+              />
+              
+              <!-- Subscribe button with blue background -->
+              <button
+                class="btn btn-subscribe"
+                type="submit"
+                aria-label="Subscribe to newsletter"
+              >
+                Subscribe
+              </button>
+            </div>
+            
+            <!-- Help text for form validation feedback -->
+            <small class="form-text newsletter-help-text">
+              We respect your privacy. Unsubscribe at any time.
+            </small>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap 5 JS bundle — includes Popper.js for dropdowns/tooltips.
+       Not strictly required for this page since we don't use Bootstrap JS components,
+       but included in case you expand the page later (modals, tooltips, etc.). -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- RTL Detector & Manager — Detects Google Translate language changes
+       and automatically applies RTL mode for right-to-left languages
+       (Arabic, Hebrew, Persian, Urdu, Pashto, Kurdish, Uyghur, Yiddish). -->
+  <script src="rtl-detector.js"></script>
+
+  <!-- ============================================================
+       FOOTER
+       Simple footer with copyright icon and text.
+       Uses Bootstrap's text-center and spacing utilities.
+       ============================================================ -->
+  <footer class="footer text-center py-4 mt-5">
+    <div class="container">
+      <!-- Copyright icon and text -->
+      <p class="footer-text mb-0"><i class="bi bi-c-circle copyright-icon"></i> 2025 Intel Corporation. All Rights Reserved.</p>
+    </div>
+  </footer>
 </body>
 </html>

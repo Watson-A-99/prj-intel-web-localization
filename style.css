@@ -1,4 +1,26 @@
-/* Load custom Intel One fonts */
+/* ================================================================
+   Intel Sustainability Timeline – Bootstrap + Custom CSS
+   ================================================================
+   ARCHITECTURE:
+   Bootstrap handles → flex utilities, responsive show/hide
+     (d-none / d-md-inline), text alignment, container centering,
+     and margin/padding spacing helpers.
+   Custom CSS handles → dark Intel theme, Intel One fonts, card
+     design, glow/shadow effects, scroll-snap timeline, hover
+     overlays, image cropping, and all visual identity.
+   ================================================================ */
+
+
+/* ----------------------------------------------------------------
+   @FONT-FACE — Custom Intel One Font Family
+   Four weights/styles loaded from local .woff2 files:
+     - display-medium: used for card headings (h2, h3)
+     - text-regular: body text throughout the page
+     - text-medium: page title (h1)
+     - text-light-italic: available for italicized content
+   font-display: swap → shows fallback font immediately, swaps
+   in the custom font once it loads (avoids invisible text).
+   ---------------------------------------------------------------- */
 @font-face {
 	font-family: "intelone-display-medium";
 	src: url("./Fonts/intelone-display-medium.woff2") format("woff2");
@@ -31,6 +53,10 @@
 	font-display: swap;
 }
 
+
+/* ----------------------------------------------------------------
+   GLOBAL RESET & BASE STYLES
+   ---------------------------------------------------------------- */
 * {
 	margin: 0;
 	padding: 0;
@@ -44,16 +70,15 @@ body {
 	line-height: 1.5;
 }
 
+
+/* ================================================================
+   HEADER
+   ================================================================ */
 header {
-	background: 
-		radial-gradient(ellipse at center top, rgb(0 32 67 / 80%) 0%, transparent 70%), linear-gradient(135deg, #14253e 0%, #264263 25%, #2c2e5b 50%, #0e1533 75%, #0a1426 100%);
-	height: auto;
-	color: #ffffff;
+	background:
+		radial-gradient(ellipse at center top, rgb(0 32 67 / 80%) 0%, transparent 70%),
+		linear-gradient(135deg, #14253e 0%, #264263 25%, #2c2e5b 50%, #0e1533 75%, #0a1426 100%);
 	padding: 60px 40px 80px;
-	text-align: center;
-	max-width: 100%;
-	position: relative;
-	overflow: hidden;
 }
 
 header::before {
@@ -70,75 +95,76 @@ header::before {
 	pointer-events: none;
 }
 
-header > div {
-	max-width: 1000px;
-	margin: 0 auto;
-	position: relative;
-	z-index: 1;
-}
-
-header img {
+.header-logo {
 	max-width: 7rem;
-	margin: 1rem auto 3rem;
-	display: block;
 	filter: drop-shadow(0 4px 12px rgba(0, 113, 197, 0.3));
 }
 
 h1 {
 	font-family: "intelone-text-medium", Helvetica, Arial, sans-serif;
 	font-size: 4.2rem;
-	margin: 0 auto 2rem;
-	max-width: 100%;
 	font-weight: 500;
 	letter-spacing: -0.02em;
 	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	margin-bottom: 2rem;
+	color: #ffffff;
 }
 
-header p {
+.text-accent {
+	color: #2bbbf9;
+}
+
+.header-subtitle {
 	max-width: 800px;
-	margin: 0 auto 2em;
 	font-size: 1.4rem;
 	line-height: 1.6;
 	color: rgba(255, 255, 255, 0.9);
 	font-weight: 400;
 }
 
-section {
-	display: flex;
-	flex-wrap: nowrap;
+
+/* ================================================================
+   TIMELINE SECTION (#timeline)
+   ================================================================ */
+#timeline {
 	gap: 60px;
 	margin: 3em auto 0;
 	padding: 50px;
 	max-width: 1360px;
 	width: 100%;
 	justify-content: flex-start;
+	flex-wrap: nowrap;
 	overflow-x: auto;
 	scroll-behavior: smooth;
 	scroll-snap-type: x mandatory;
-	scroll-padding: 50px;
+	scroll-padding-inline-start: 50px;
 	scrollbar-width: thin;
 	scrollbar-color: #1a3b5c #0a1426;
 }
 
-section::-webkit-scrollbar {
+#timeline::-webkit-scrollbar {
 	height: 8px;
 }
 
-section::-webkit-scrollbar-track {
+#timeline::-webkit-scrollbar-track {
 	background: #0a1426;
 	border-radius: 4px;
 }
 
-section::-webkit-scrollbar-thumb {
+#timeline::-webkit-scrollbar-thumb {
 	background: #1a3b5c;
 	border-radius: 4px;
 }
 
-section::-webkit-scrollbar-thumb:hover {
+#timeline::-webkit-scrollbar-thumb:hover {
 	background: #2a4a6a;
 }
 
-section > div {
+
+/* ================================================================
+   TIMELINE CARDS (.timeline-card)
+   ================================================================ */
+.timeline-card {
 	background: linear-gradient(135deg, #0f243c 0%, #0d1f35 100%);
 	border: 1px solid #1a3b5c;
 	padding: 28px;
@@ -147,7 +173,7 @@ section > div {
 	height: 380px;
 	display: flex;
 	flex-direction: column;
-	box-shadow: 
+	box-shadow:
 		0 8px 24px rgba(0, 0, 0, 0.6),
 		0 2px 8px rgba(0, 0, 0, 0.4),
 		inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -157,27 +183,25 @@ section > div {
 	scroll-snap-align: start;
 }
 
-/* Custom hover glow */
-section > div:hover {
+.timeline-card:hover {
 	transform: translateY(-8px) scale(1.02);
 	box-shadow:
 		-3px 7px 15px 1px rgba(41, 145, 190, 0.379),
 		3px -4px 15px 1px rgba(84, 38, 171, 0.498);
 }
 
-/* Make cards respond to Tab focus the same way as hover */
-section > div:focus-visible {
+.timeline-card:focus-visible {
 	transform: translateY(-8px) scale(1.02);
 	box-shadow:
 		-3px 7px 15px 1px rgba(0, 200, 255, 0.288),
 		3px -4px 15px 1px rgba(175, 113, 196, 0.381);
 	outline: 2px solid #a0e1f98a;
 	outline-offset: 4px;
-	scroll-margin-left: 50px;
-	scroll-margin-right: 50px;
+	scroll-margin-inline-start: 50px;
+	scroll-margin-inline-end: 50px;
 }
 
-section > div h2 {
+.timeline-card h2 {
 	font-family: "intelone-display-medium", Arial, sans-serif;
 	color: #2bbbf9;
 	font-size: 2.3rem;
@@ -186,7 +210,7 @@ section > div h2 {
 	font-weight: bold;
 }
 
-section > div h3 {
+.timeline-card h3 {
 	font-family: "intelone-display-medium", Arial, sans-serif;
 	font-size: 1.6rem;
 	color: #f0f6fb;
@@ -195,7 +219,10 @@ section > div h3 {
 	font-weight: 500;
 }
 
-/* Fixed frame keeps all images evenly cropped */
+
+/* ----------------------------------------------------------------
+   IMAGE FRAME
+   ---------------------------------------------------------------- */
 .image-frame {
 	height: 200px;
 	border: 1px solid #1a3b5c;
@@ -206,20 +233,21 @@ section > div h3 {
 }
 
 .card-image {
-  width: 110%;
-  height: 110%;
-  justify-self: center;
-  object-fit: cover;
-  object-position: center -10px;
-  display: block;
+	width: 110%;
+	height: 110%;
+	justify-self: center;
+	object-fit: cover;
+	object-position: center -10px;
+	display: block;
 }
 
-section > div p {
+
+/* ----------------------------------------------------------------
+   CARD OVERLAY (.card-overlay)
+   ---------------------------------------------------------------- */
+.card-overlay {
 	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
+	inset: 0;
 	padding: 24px;
 	background: rgba(10, 20, 38, 0.92);
 	backdrop-filter: blur(8px);
@@ -235,35 +263,259 @@ section > div p {
 	justify-content: center;
 	text-align: center;
 	line-height: 1.5;
+	margin-bottom: 0;
 }
 
-section > div:hover p {
+.timeline-card:hover .card-overlay {
 	opacity: 1;
 }
 
-/* Reveal description with keyboard focus */
-section > div:focus-within p {
+.timeline-card:focus-within .card-overlay {
 	opacity: 1;
 }
 
-body > p {
-	text-align: center;
-	padding: 15px 20px 40px;
+
+/* ----------------------------------------------------------------
+   HINT TEXT
+   ---------------------------------------------------------------- */
+.hint-text {
 	color: #d6e7f5;
+	margin-top: 2.5rem;
 	font-size: 1.1rem;
 }
 
-body > p .desktop-only { display: inline; }
-body > p .mobile-only  { display: none; }
 
-/* Responsive */
+/* ================================================================
+   SUSTAINABILITY PRACTICES SECTION
+   ================================================================ */
+
+.sustainability-section {
+	padding: 60px 40px 80px;
+	margin-top: 0;
+}
+
+.sustainability-section .row {
+	--bs-gutter-x: 0;
+	column-gap: 48px;
+	row-gap: 32px;
+}
+
+.sustainability-section .row > [class*="col"] {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+@media (min-width: 768px) {
+	.sustainability-section .row > [class*="col"] {
+		flex: 1;
+	}
+}
+
+.practice-content {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	text-align: left;
+	padding: 0;
+	background: none;
+	border: none;
+	box-shadow: none;
+	border-top: 2px solid #2bbbf9;
+	padding-top: 24px;
+}
+
+.practice-title {
+	font-family: "intelone-display-medium", Arial, sans-serif;
+	font-size: 1.4rem;
+	color: #f0f6fb;
+	margin-bottom: 14px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.practice-icon {
+	color: #2bbbf9;
+	font-size: 1.4rem;
+	flex-shrink: 0;
+	filter: none;
+}
+
+.practice-description {
+	font-family: "intelone-text-regular", Arial, sans-serif;
+	font-size: 1rem;
+	color: rgba(214, 231, 245, 0.8);
+	line-height: 1.7;
+	margin-bottom: 24px;
+	flex-grow: 1;
+	text-align: left;
+}
+
+.btn-learn-more {
+	background: transparent;
+	color: #2bbbf9;
+	border: 1px solid rgba(43, 187, 249, 0.4);
+	padding: 8px 24px;
+	font-family: "intelone-text-medium", Arial, sans-serif;
+	font-size: 0.9rem;
+	font-weight: 500;
+	border-radius: 0px;
+	transition: background 0.25s ease, border-color 0.25s ease;
+	cursor: pointer;
+	letter-spacing: 0.03em;
+	box-shadow: none;
+	align-self: flex-start;
+	text-transform: none;
+}
+
+.btn-learn-more:hover {
+	background: rgba(43, 187, 249, 0.1);
+	border-color: #2bbbf9;
+	color: #2bbbf9;
+	transform: none;
+	box-shadow: none;
+}
+
+.btn-learn-more:active {
+	background: rgba(43, 187, 249, 0.15);
+	transform: none;
+	box-shadow: none;
+}
+
+
+/* ================================================================
+   NEWSLETTER SUBSCRIPTION SECTION
+   ================================================================ */
+
+.newsletter-section {
+	background: #0a1426;
+	padding: 80px 40px;
+	margin-top: 60px;
+	border-top: 1px solid rgba(26, 59, 92, 0.5);
+}
+
+.newsletter-title {
+	font-family: "intelone-display-medium", Arial, sans-serif;
+	font-size: 1.8rem;
+	color: #f0f6fb;
+	margin-bottom: 3rem;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	justify-content: center;
+	text-align: left;
+}
+
+.newsletter-icon {
+	color: #2bbbf9;
+	font-size: 2.5rem;
+	flex-shrink: 0;
+}
+
+.newsletter-form {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	width: 100%;
+}
+
+.newsletter-input-group {
+	width: 100%;
+	max-width: 500px;
+	display: flex;
+	gap: 0;
+	background: transparent;
+	justify-content: center;
+}
+
+.newsletter-input {
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(43, 187, 249, 0.3);
+	color: #e1ecf7;
+	padding: 12px 16px;
+	font-family: "intelone-text-regular", Arial, sans-serif;
+	font-size: 1rem;
+	border-radius: 6px 0 0 6px;
+	transition: background 0.25s ease, border-color 0.25s ease;
+	flex: 1;
+	min-width: 0;
+}
+
+.newsletter-input:focus {
+	background: rgba(255, 255, 255, 0.08);
+	border-color: #2bbbf9;
+	color: #ffffff;
+	box-shadow: 0 0 0 3px rgba(43, 187, 249, 0.15);
+}
+
+.newsletter-input::placeholder {
+	color: rgba(225, 236, 247, 0.5);
+}
+
+.btn-subscribe {
+	background: #0073a8;
+	border: 1px solid #0073a8;
+	color: #ffffff;
+	padding: 12px 32px;
+	font-family: "intelone-text-medium", Arial, sans-serif;
+	font-size: 1rem;
+	font-weight: 500;
+	border-radius: 0 6px 6px 0;
+	transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+	cursor: pointer;
+	letter-spacing: 0.03em;
+	box-shadow: none;
+	text-transform: none;
+	white-space: nowrap;
+	display: inline-block;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.btn-subscribe:hover {
+	background: #005a88;
+	border-color: #005a88;
+	color: #ffffff;
+	box-shadow: 0 4px 12px rgba(0, 115, 168, 0.4);
+}
+
+.btn-subscribe:active {
+	background: #004a70;
+	border-color: #004a70;
+	color: #ffffff;
+	box-shadow: 0 2px 6px rgba(0, 115, 168, 0.25);
+}
+
+.btn-subscribe:focus {
+	outline: 2px solid #a0e1f98a;
+	outline-offset: 2px;
+}
+
+.newsletter-help-text {
+	color: rgba(214, 231, 245, 0.6);
+	font-size: 0.9rem;
+	text-align: center;
+	max-width: 500px;
+	font-family: "intelone-text-regular", Arial, sans-serif;
+}
+
+
+/* ================================================================
+   RESPONSIVE BREAKPOINTS
+   ================================================================ */
+
+/* --- Large desktops (≤1400px) --- */
 @media (max-width: 1400px) {
-	section {
+	#timeline {
 		max-width: 1200px;
 		padding: 40px;
 		gap: 50px;
 	}
-	section > div {
+	.timeline-card {
 		flex: 0 0 340px;
 		width: 340px;
 		height: 340px;
@@ -272,62 +524,177 @@ body > p .mobile-only  { display: none; }
 	.image-frame { height: 150px; }
 }
 
+/* --- Medium desktops (≤1200px) --- */
 @media (max-width: 1200px) {
-	section {
+	#timeline {
 		max-width: 1000px;
 		padding: 35px;
 		gap: 40px;
 	}
-	section > div {
+	.timeline-card {
 		flex: 0 0 300px;
 		width: 300px;
 		height: 300px;
 		padding: 20px;
 	}
-	section > div h2 { font-size: 1.9rem; }
-	section > div h3 { font-size: 1.3rem; }
+	.timeline-card h2 { font-size: 1.9rem; }
+	.timeline-card h3 { font-size: 1.3rem; }
 	.image-frame { height: 140px; }
 }
 
-/* Tablet and below: vertical stacking */
+/* --- Tablet and below (≤768px) — VERTICAL STACKING --- */
 @media (max-width: 768px) {
-	section {
-		flex-direction: column;
+	#timeline {
+		flex-direction: column !important;
 		overflow-x: visible;
 		scroll-snap-type: none;
 		max-width: 100%;
-		padding: 20px;
+		padding-block: 20px;
+		padding-inline: 60px;
 		gap: 25px;
 		margin: 2em auto 0;
 	}
-	section > div {
+	.timeline-card {
 		flex: none;
 		width: 100%;
 		height: auto;
 		scroll-snap-align: none;
 	}
-	section > div h2 { font-size: 2.1rem; }
-	section > div h3 { font-size: 1.5rem; }
-	.image-frame {
-		height: 180px;
-	}
-	section > div p { font-size: 1rem; padding: 18px; }
+	.timeline-card h2 { font-size: 2.1rem; }
+	.timeline-card h3 { font-size: 1.5rem; }
+	.image-frame { height: 180px; }
+	.card-overlay { font-size: 1rem; padding: 18px; }
 	h1 { font-size: 3rem; letter-spacing: -0.01em; }
-	header {padding: 50px 40px 60px;}
-	header p { font-size: 1.2rem; max-width: 600px; }
-	body > p .desktop-only { display: none; }
-	body > p .mobile-only  { display: inline; }
+	header { padding: 50px 40px 60px; }
+	.header-subtitle { font-size: 1.2rem; max-width: 600px; }
+	
+	/* Sustainability section */
+	.sustainability-section {
+		padding: 40px 30px 50px;
+	}
+	.sustainability-section .container {
+		padding-inline: 40px;
+	}
+	.practice-content {
+		padding-top: 20px;
+		margin-bottom: 30px;
+	}
+	.practice-icon { font-size: 1.3rem; }
+	.practice-title { font-size: 1.3rem; margin-bottom: 10px; }
+	.practice-description { font-size: 0.95rem; }
+	
+	/* Newsletter section — stack input and button vertically,
+	   force input to full width since Bootstrap input-group
+	   collapses flex children when direction changes */
+	.newsletter-section {
+		padding: 50px 30px;
+		margin-top: 1.5rem;
+	}
+	.newsletter-title {
+		font-size: 2rem;
+		margin-bottom: 3rem;
+		flex-direction: column;
+		text-align: center;
+		gap: 12px;
+	}
+	.newsletter-icon {
+		font-size: 3.5rem;
+	}
+	.newsletter-input-group {
+		flex-direction: column !important;
+		max-width: none;
+		width: 100%;
+		gap: 12px;
+	}
+	.newsletter-input {
+		width: 100% !important;
+		flex: none !important;
+		min-height: 48px;
+	}
+	.btn-subscribe {
+		width: fit-content !important;
+		padding: 10px 36px;
+		align-self: center;
+	}
 }
 
+/* --- Small phones (≤480px) --- */
 @media (max-width: 480px) {
-	section > div h2 { font-size: 1.9rem; }
-	section > div h3 { font-size: 1.3rem; }
-	.image-frame {
-		height: 160px;
+	#timeline {
+		padding-block: 20px;
+		padding-inline: 44px;
 	}
+	.timeline-card h2 { font-size: 1.9rem; }
+	.timeline-card h3 { font-size: 1.3rem; }
+	.image-frame { height: 160px; }
 	h1 { font-size: 2.2rem; }
 	header { padding: 40px 15px 50px; }
-	header p { font-size: 1rem; }
-	body > p .desktop-only { display: none; }
-	body > p .mobile-only  { display: inline; }
+	.header-subtitle { font-size: 1rem; }
+	
+	/* Sustainability section */
+	.sustainability-section {
+		padding: 30px 20px 40px;
+	}
+	.sustainability-section .container {
+		padding-inline: 30px;
+	}
+	.practice-content {
+		padding-top: 16px;
+		margin-bottom: 24px;
+	}
+	.practice-icon { font-size: 1.2rem; }
+	.practice-title { font-size: 1.15rem; margin-bottom: 8px; }
+	.practice-description { font-size: 0.9rem; margin-bottom: 18px; }
+	.btn-learn-more { padding: 7px 18px; font-size: 0.85rem; }
+	
+	/* Newsletter section */
+	.newsletter-section {
+		padding: 40px 20px;
+		margin-top: 30px;
+	}
+	.newsletter-title {
+		font-size: 1.5rem;
+		margin-bottom: 2.5rem;
+		gap: 8px;
+	}
+	.newsletter-icon {
+		font-size: 3rem;
+	}
+	.newsletter-input {
+		font-size: 0.95rem;
+		padding: 10px 14px;
+		min-height: 44px;
+	}
+	.btn-subscribe {
+		font-size: 0.95rem;
+		padding: 10px 28px;
+	}
+	.newsletter-help-text {
+		font-size: 0.85rem;
+	}
+}
+
+/* ================================================================
+   FOOTER
+   Simple footer with copyright information and icon.
+   ================================================================ */
+.footer {
+	background-color: #0a0e27; /* Dark Intel theme background */
+	border-top: 1px solid rgba(43, 187, 249, 0.2); /* Subtle blue border */
+	margin-top: auto;
+}
+
+.copyright-icon {
+	display: inline;
+	font-size: 1rem;
+	color: #ffffff; /* Match text color */
+	margin-right: 0.85px;
+	vertical-align: bottom;
+}
+
+.footer-text {
+	color: #ffffff;
+	font-family: "intelone-text-regular", Arial, sans-serif;
+	font-size: 0.85rem;
+	letter-spacing: 0.5px;
 }
